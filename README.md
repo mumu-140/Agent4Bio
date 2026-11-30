@@ -2,12 +2,13 @@
 
 植物基因组与转录组策展 Agent 的家：做策展的方法、规范与脚本，不含任何策展数据。
 
-## 两个 Agent
+## 三个 Agent
 
 | Agent | 干什么 |
 |---|---|
 | 转录组策展（`20261123-ppgr-rnaseq-curation/`） | 把一批植物物种的 bulk RNA-seq 元数据策展成一物种一份 `expression-metadata.json` + `EVIDENCE.md`，供表达入库消费 |
 | 基因组策展（`20261124-ppgr-genome-curation/`） | 植物基因组组装的检索、核查与策展（SCOUT / ACQUIRE / CURATE / PROMOTE） |
+| 单细胞转录组策展（`20261125-ppgr-singlecell-curation/`） | 把一批植物物种的单细胞与单细胞分辨率空间转录组元数据策展成一物种一份 `expression-metadata.json`（含 platform / resolution / spatial 三键），spot 级空间数据同文件标分辨率 |
 
 ## 仓库里有什么、没有什么
 

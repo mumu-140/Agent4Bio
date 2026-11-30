@@ -1,0 +1,46 @@
+# 任务书：PPGR 单细胞转录组策展
+
+title: ppgr-singlecell-curation
+date: 2026-11-25
+scope: 一批植物物种的单细胞与单细胞分辨率空间转录组数据检索与策展
+species_source: 项目总表（本地输入，不进仓库）
+output_schema: 14 键（见 STANDARD §1）
+
+gates:
+  G1:
+    name: pilot
+    allows:
+      - 少数物种全流程：计数、来源核查、策展、校验
+      - 方法验证（计数口径、GEO-only 行、spot 标法）
+    exit:
+      - 试点物种 verify 全部 PASS
+      - 计数方法经抽查验证（抽样核对原始记录）
+      - 试点报告写进 review/
+  G2:
+    name: batch_curation
+    requires: [explicit_user_authorization]
+    allows:
+      - 其余物种并行策展
+      - 拟用文件写 pilot/<slug>/，不直接写 output/
+    exit:
+      - 全部物种 verify PASS
+      - 总数亲手重算
+  G3:
+    name: landing
+    requires: [explicit_user_authorization]
+    durable_expression_singlecell: data/analysis/<Genus_species>/expression/singlecell/metadata
+    allows:
+      - expression-metadata.json 落盘到上述路径（仅 JSON）
+    forbids:
+      - direct_overwrite_of_landed_files
+      - 覆盖批量元数据（expression/metadata/）
+    exit:
+      - 落盘前须先与用户确认落盘路径
+      - 落盘后独立复核 sha256 逐个一致
+  G4:
+    name: publish
+    requires: [explicit_user_authorization]
+
+roots:
+  agent_home: <agent_home>
+  durable_expression: <Genome-web>/design/data/analysis/<Genus_species>/expression/singlecell/metadata

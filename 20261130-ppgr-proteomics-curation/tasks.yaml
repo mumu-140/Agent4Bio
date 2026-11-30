@@ -1,0 +1,45 @@
+# 任务书：PPGR 蛋白组策展
+
+title: ppgr-proteomics-curation
+date: 2026-11-30
+scope: 一批植物物种的公开蛋白组研究元数据检索与策展（project 级）
+species_source: 项目总表（本地输入，不进仓库）
+output_schema: 11 键（见 STANDARD §2）
+
+gates:
+  G1:
+    name: pilot
+    allows:
+      - 少数物种全流程：计数、来源核查、策展、校验
+      - 方法验证（枚举路线、organism 核实、字段可得性）
+    forbids:
+      - 批量放量
+      - 落盘到正式数据目录
+    outputs:
+      - 试点报告写进 review/
+  G2:
+    name: batch_curation
+    requires: [explicit_user_authorization]
+    allows:
+      - 其余物种并行策展
+    forbids:
+      - 落盘
+    outputs:
+      - 总数亲手重算
+  G3:
+    name: landing
+    requires: [explicit_user_authorization]
+    durable_proteomics: data/analysis/<slug>/proteomics/metadata
+    allows:
+      - proteomics-metadata.json 落盘到上述路径（仅 JSON）
+    forbids:
+      - 落盘证据文件
+    outputs:
+      - 落盘后独立复核 sha256 逐个一致
+  G4:
+    name: publish
+    requires: [explicit_user_authorization]
+
+roots:
+  agent_home: <agent_home>
+  durable_proteomics: <Genome-web>/design/data/analysis/<slug>/proteomics/metadata

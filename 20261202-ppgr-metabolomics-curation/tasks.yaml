@@ -1,0 +1,10 @@
+agent: 20261202-ppgr-metabolomics-curation
+gates:
+  G1_pilot:
+    authorized: true
+  G2_batch:
+    authorized: true
+  G3_landing:
+    authorized: true
+  G4_publish:
+    authorized: false

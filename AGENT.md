@@ -1,6 +1,6 @@
 # Agent4Bio · 仓库级 Agent 规范
 
-Genome-web 所有 Agent 的家。当前五个 Agent：转录组策展（20261123-ppgr-rnaseq-curation）、基因组策展（20261124-ppgr-genome-curation）、单细胞转录组策展（20261125-ppgr-singlecell-curation）、蛋白组策展（20261130-ppgr-proteomics-curation）、表观组策展（20261130-ppgr-epigenome-curation）。
+Genome-web 所有 Agent 的家。当前七个 Agent：转录组策展（20261123-ppgr-rnaseq-curation）、基因组策展（20261124-ppgr-genome-curation）、单细胞转录组策展（20261125-ppgr-singlecell-curation）、蛋白组策展（20261130-ppgr-proteomics-curation）、表观组策展（20261130-ppgr-epigenome-curation）、小 RNA 策展（20261201-ppgr-smallrna-curation）、代谢组策展（20261202-ppgr-metabolomics-curation）。
 
 ## 目录
 

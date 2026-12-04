@@ -1,0 +1,23 @@
+agent: 20261201-ppgr-smallrna-curation
+purpose: 把一批植物物种的公开小 RNA（miRNA-Seq）元数据策展成一物种一份 smallrna-metadata.json，run 级，与转录组/表观组共用核心 schema
+gates:
+  G1:
+    name: pilot
+    authorized: true
+    requires: [explicit_user_authorization]
+  G2:
+    name: batch
+    authorized: true
+    requires: [explicit_user_authorization]
+  G3:
+    name: landing
+    authorized: true
+    requires: [explicit_user_authorization]
+  G4:
+    name: publish
+    authorized: false
+    requires: [explicit_user_authorization]
+outputs:
+  - smallrna-metadata.json
+  - EVIDENCE.md
+  - source/source.tsv

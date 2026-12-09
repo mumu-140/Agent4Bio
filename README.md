@@ -2,7 +2,7 @@
 
 植物基因组与转录组策展 Agent 的家：做策展的方法、规范与脚本，不含任何策展数据。
 
-## 七个 Agent
+## 八个 Agent
 
 | Agent | 干什么 |
 |---|---|
@@ -13,6 +13,7 @@
 | 表观组策展（`20261130-ppgr-epigenome-curation/`） | 把一批植物物种的表观组元数据（ChIP-Seq / ATAC-seq / Bisulfite-Seq / DNase / MNase-Seq）策展成一物种一份 `epigenome-metadata.json`，run 级，含 target 键，与转录组共用核心 schema |
 | 小 RNA 策展（`20261201-ppgr-smallrna-curation/`） | 把一批植物物种的公开小 RNA（miRNA-Seq）元数据策展成一物种一份 `smallrna-metadata.json`，run 级，与转录组/表观组共用核心 schema |
 | 代谢组策展（`20261202-ppgr-metabolomics-curation/`） | 把一批植物物种的公开代谢组研究元数据（MetaboLights 来源）策展成一物种一份 `metabolomics-metadata.json`，study 级，与蛋白组共用核心 schema |
+| GFF 标准化（`20261210-ppgr-gff-normalization/`） | 植物基因组注释 GFF3 的标准化全流程：入库配对验证、ID 规范与 C1–C9 检查、正式版四步、发布与派生 CDS/PEP 生成，含全部已签决策与踩坑记录 |
 
 ## 仓库里有什么、没有什么
 

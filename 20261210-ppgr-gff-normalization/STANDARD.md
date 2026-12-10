@@ -9,6 +9,7 @@
 - **主 ID 一个字不动**，只动 stem 之后的分隔符与后缀结构。全局符号替换禁止：父 ID 本身含分隔符时，全局替换会改坏大量已通过的行（实测量级：数百万行）。
 - 原始显式 ID 原样保留于 `ori_id`；多次改名用链式字段（如 `ori_id_before_<步骤>`）保持全链可逆。
 - gene/RNA 是否更名取决于 G1 审签，不强制套用任何一类来源的 ID 形式；官方序列 ID 是决策证据，新 ID 按本规范与已签决策定，不必与官方对齐。
+- **分发包装 ID 换领域原生形（2026-12-10 用户定）**：同一组装+同一注释经综合数据库分发时，主 ID 常被包装（gene-/rna-/cds- 前缀、locus 全大写加版本后缀、protein_id 换成分发方登录号），而领域数据库原生 locus 形才是文献常用形。用户指定用原生形时可直接换：先核两版确为同一组装+同一注释（基因组逐条序列哈希、gene/mRNA 集合、CDS 坐标+链+phase 逐行对照，差异只在命名/大小写/行型表达与极少数 gene 边界），再按原生版实际形态定转换（gene/transcript 去包装前缀、protein_id 换原生形如转录本 ID 加蛋白后缀）；分发形保留 `ori_id`，分发方登录号保留 `accession`/mapping 的 ori 列；子特征 ID 按 §1.2 随 Parent 重编号（后缀小写，checker 白名单为准）；序列内容一字不动并以去头哈希校验，checker 改前改后对照。官方两版原文件都不动。
 - **`+` 是 ID 非法字符**：含 `+` 的 ID 本身须改合法形（如 `+` → `-`）并同步全部 `Parent=` 引用、保留 `ori_id`；不得把 Parent 指向带 `+` 的 ID。全库精确扫描 ID/Parent 解析判定残留，grep 超集只作初筛（跨列误报须精确复扫排除）。
 
 ### 1.2 子特征 ID 标准形
@@ -62,7 +63,11 @@
 
 - **序列先行**：标准化决策以序列比对为据——提取候选 CDS/蛋白/转录本与官方比，看差异再定 ID/位置/范围改动，内容向官方靠拢；ID 命名以规范为准。
 - **最终序列从标准化 GFF 生成**：ID 已改动，官方文件旧 ID 对不上；生成结果按新旧 ID 对应逐条与官方核对。
-- **派生 CDS**：coding 转录本 CDS 段按转录方向剪接。**派生 PEP**：派生 CDS 直接翻译，末端终止符保留 `*`、内部终止符保留；FASTA 头标准化转录本 ID 附 `ori_id`/accession 对应。落盘命名与正式 GFF stem 对应，官方原版保留。
+- **派生 CDS**：coding 转录本 CDS 段按转录方向剪接。**派生 PEP**：派生 CDS 直接翻译。官方原版保留、不改名。
+- **文件命名带物种缩写（2026-12-10 用户定）**：全套标准化交付文件统一以物种拉丁缩写为前缀，缩写先定并写入索引 `species_abbr`（属前三字母+种加词前三字母、各自首字母大写，如 AbiAlb；撞名按拉丁名 alphabetical 顺序逐字母扩展种加词部分消解，大小写不敏感唯一；杂交/变种/作者后缀按汇总规则处理）。正式 GFF `<Abbr>.normalized.gff3`（Annotation/Structural），其余落 Annotation/Sequences。不得用登录号 stem 或无物种标识的通用名（如 longest.pep.fa）作交付文件名。同组装双名（taxonomic alias）物理文件只留一份（主名缩写前缀），别名物种索引路径指向同一文件、不复制。
+- **序列清洗（2026-12-10 用户定）**：所有派生序列不得有特殊字符。CDS 非 IUPAC 碱基字母字符（如 `*`/`-`/`.`）末尾删除、中间替换 `N`，歧义碱基字母（N/R/Y 等）保留并统计；PEP 非氨基酸字母字符末尾删除（含末端终止符 `*`）、中间替换 `X`，X/U/O/B/Z/J 保留并统计。清洗逐包计数（末尾删字符/条数、中间替换数）。
+- **FASTA 头纯 ID（2026-12-10 用户定）**：头只写 `>转录本ID`，不带 ori_id/accession/注释等任何附加字段；对应关系放 mapping 表。ID 本身含特殊字符按既有口径（`+` 非法须改名；Ensembl 式 `transcript:` 前缀保留不剥，见 §6）处理并记录。
+- **标准交付物（每包，落 Annotation/Sequences）**：派生 CDS/PEP（`<Abbr>.derived.cds.fa/.derived.pep.fa`）、ID mapping 表（`<Abbr>.id_mapping.tsv`：gene_id/transcript_id/protein_id/ori_gene_id/ori_transcript_id/ori_protein_id，行数=coding 转录本数；protein_id 取 GFF protein_id 属性，无则用转录本 ID 并计数标注）、最长转录本表（`<Abbr>.longest_transcripts.tsv`：每 gene 一行，gene/transcript/protein/CDS 长/蛋白长/转录本长；判定以 CDS 长度为准，并列取转录本 exon 剪接长度长者，再并列取转录本 ID 字典序）及最长转录本 CDS/PEP 子集（`<Abbr>.longest.cds.fa/.longest.pep.fa`，纯 ID 头、清洗后序列）。
 - **对账分类**（口径差不算真差异）：exact、末端终止符口径差、官方反向互补方向、末端长度差、歧义碱基差异、官方省略内部终止符、起始密码子翻译约定（首位 M）、不在官方最长转录本基线内、官方缺失映射。真差异：内部替换、长度/内部差异。逐类计数、抽样留例。
 - **官方 PEP 非官方 CDS 翻译**是源产品内部不一致的常见形态：CDS 侧近乎全对而 PEP 侧大面积长度/内部差异时，记源头例外，不回改派生序列迁就官方 PEP。
 - **phase 不自动修**：源 phase 链错误记 `SOURCE_EXCEPTION` 并保留严格 FAIL；补 phase 须用源序列定首段（负链按转录方向排序取首段），不填统一 0。工具全量 phase fix 会退化产物，禁用。

@@ -66,15 +66,17 @@
 
 ## 派生 CDS/PEP 生成落盘
 
-- **动作**：从已发布正式 GFF + 基因组派生 CDS（CDS 段剪接）与 PEP（直接翻译，末端终止符保留、内部终止符保留）；FASTA 头用标准化转录本 ID，附 `ori_id`/accession/protein accession/gene 对应；无 CDS 特征包生成空文件并标记。
+- **动作**：从已发布正式 GFF + 基因组派生 CDS（CDS 段剪接）与 PEP（直接翻译），随后按 `STANDARD.md` §4 清洗特殊字符（末尾删除、中间 CDS 替 `N` / PEP 替 `X`，歧义字母保留并统计）；FASTA 头只写纯转录本 ID，不带 `ori_id`/accession/注释，对应关系放 ID mapping 表；无 CDS 特征包生成空文件并标记。
+- **交付物**：每包派生 CDS/PEP、ID mapping 表（gene/transcript/protein + ori 对应）、最长转录本表（每 gene 一行，CDS 最长判定）及最长转录本 CDS/PEP 子集，命名与口径见 `STANDARD.md` §4 标准交付物。
 - **对账**：有基线侧逐类计数应复现正式版四步数字，差异可解释并写入汇总；缺基线侧只生成不比对。先试点一包复现已知数字再批量。
-- **落盘**：版本目录 `Annotation/Sequences`，命名与正式 GFF stem 对应；官方原版保留不删不覆盖；索引新增派生/原版路径与选中标记；改前备份、改后回读；抽样独立重派生比对。
+- **落盘**：版本目录 `Annotation/Sequences`，全套交付文件统一物种缩写前缀命名（`<Abbr>.normalized.gff3`、`<Abbr>.derived.cds.fa/.derived.pep.fa`、`<Abbr>.longest.cds.fa/.longest.pep.fa`、`<Abbr>.id_mapping.tsv`、`<Abbr>.longest_transcripts.tsv`；缩写规则与同组装双名处置见 `STANDARD.md` §4 文件命名）；官方原版保留不删不覆盖、不改名；索引新增派生/原版路径与选中标记；改前备份、改后回读；抽样独立重派生比对。存量文件改名时逐包盘点新旧映射、目标冲突检查、改名前清单留档（旧→新+md5）、mv 不复制、改后 md5 一致校验、根/物种/版本索引全部路径字段同步（含相对路径与 source_relative_path；历史 staging 证据路径保留原样并注明）。
 
 ## 存档定格与收尾
 
 - 对已发布正式版逐包跑 C1–C9 生成存档 JSON（格式见 `CHECKER.md`），与上一版存档 diff 说明口径差异（候选 vs 发布版、物种进出、残留修复）。
 - staging 副本与发布版逐包哈希对账全一致后删除释放空间；run 目录与证据保留。
 - 残留只剩记录状态（源头例外、基线缺口、等新版注释）即收尾，逐项列明不是待修项。
+- **差集对账**：READY 物种名单减已发布正式版覆盖名单（同组装双名别名指向主名文件计覆盖），差集逐个标注成因（双名重复只修索引 / 从未进标准化批量则补 prestats→标准化→正式版四步→发布→派生四件套 / 有意排除记录理由），差集清零 + 全库路径存在性终检 + checker 抽查对存档，才算全面收尾。
 
 ## 物种处置（退出 / 换种 / 删除）
 

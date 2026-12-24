@@ -49,5 +49,17 @@ source_label="MetaboLights study records (EBI Search + ISA)"、rows。
 - platform：协议文本中的 LC-MS/GC-MS/UPLC/NMR 及仪器型号原文。
 
 ## 6. 门控
-G1 试点（6 物种）→ G2 批量（291 物种）→ G3 落盘 → G4 发布，
+G1 试点（6 物种）→ G2 批量（数百物种）→ G3 落盘 → G4 发布，
 逐级等用户授权；tasks.yaml 记录授权状态。
+## 7. 扩库批次增补（2026-12-24）
+
+- **只计 study**：策展单位为 MTBLS study；MTBLC 化合物记录不建行、
+  单独报数。基线混有 MTBLC 的单独计、列签署例外，口径裁决前不改基线
+  （PITFALLS #6）。
+- **超时补查关闭**：EBI/MetaboLights 超时记没查到，限速补查+阳性对照
+  关闭后才记零（PITFALLS #7）。
+- **多源定零与 0 行口径**：MetaboLights 与 NGDC OMIX 交叉查过才记
+  查过为零，source_label 写明来源范围与未查通道（PITFALLS #8）。
+- **子类/杂种待裁决**：脂质组计入与否、杂种 study 归属逐案裁决，
+  单独计数、例外清单明示（PITFALLS #9）。
+- **签署纪律**：G4 签前逐文件复数对账，例外清单随签，未落盘不计行数。

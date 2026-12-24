@@ -27,3 +27,8 @@
 ## 与批量 agent 的关系
 
 批量转录组 agent（20261123）按用户决定排除了单细胞；这个 agent 专门收单细胞。两者共用工作规范与门禁模型，schema 在批量 11 键上加了 platform、resolution、spatial 三个单细胞字段。
+## 更新（2026-12-24）
+
+扩库批次经验已补入：PITFALLS #39–43（证据冲突降 unresolved 不落盘、
+属级 Chromium 多为连锁读长 WGS、0 行阳性对照、0 行口径标注、近空不凑行），
+STANDARD §6 为对应规范增补。

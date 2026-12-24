@@ -48,3 +48,16 @@ ENA experiment_title（result=read_experiment）→ SampleName / LibraryName / �
 G3 授权后落 `<元数据目录>/<物种>/smallrna/metadata/smallrna-metadata.json`
 （目录名为小写 slug；路径以 G3 授权时确认为准）。temp + os.replace 写入，
 回读 sha256 与行数复核，凭证写 agent review/landing-<date>/。
+## 7. 扩库批次增补（2026-12-24）
+
+- **GSA 通道**：公开 RunInfo 枚举优先于浏览器路线（不绕校验）；
+  GSA-only 物种存在，只查 INSDC 假零，定零前查基因组文数据可用性
+  （PITFALLS #16）。
+- **双投去重**：GSA/INSDC 合并前识别双投只留一份，计数分段报
+  （PITFALLS #17）。
+- **属级/杂种行**：单型属+双证据才补收，否则不落盘单独计待裁决
+  （PITFALLS #18）。
+- **漏检与补证**：纯代码标题漏检风险写入 0 行口径，重点物种 facet 补查；
+  组织/处理待原文补证时留空标待补，不推断（PITFALLS #19、#20）。
+- **0 行口径**：source_label 写明查过来源与未查通道，分开计数
+  （PITFALLS #21）；G4 签前逐文件复数，例外清单随签。

@@ -48,3 +48,15 @@
 ## 6. 校验
 
 verify_proteomics.py 校验：11 键齐全、assay 固定、default_used 规范形、study_accession 不重复、source_sha256 与 source TSV 一致、顶层结构齐全。
+## 7. 扩库批次增补（2026-12-24）
+
+- **0 行多通道定义**：查过为零须 PRIDE + ProteomeCentral + iProX 等
+  多通道交叉（§3 来源顺序逐源查过），source_label 写明通道清单；
+  只查 PRIDE 的零记「没查到」。覆盖缺口（无 PXD 号的 MSV、SDRF 样本层）
+  明示，不声称全覆盖（PITFALLS #15）。
+- **待裁决单独计**：多 organism 面板行、杂种/属级/描述直证但 organism
+  阶元不足的 project，保留与否逐案裁决，计数与签署时单独列、进例外清单，
+  不与专属研究混报、无先例不推广（PITFALLS #16、#17）。
+- **超时关闭纪律**：通道超时/500 的物种记没查到并补查，带阳性对照；
+  补查关闭前不记零（PITFALLS #18）。
+- **签署纪律**：G4 签前逐文件复数对账，例外清单随签。

@@ -35,3 +35,8 @@
 本计划的规范位置是 `Genome-web/Agent4Bio/20261123-ppgr-rnaseq-curation/`
 （2026-11-24 自 `.helloagents/plans/` 迁入，此后只认这里；旧路径已不存在）。
 数据目录规范（多 agent 并行时谁写哪里）见 `BATCH_PLAN.md` §3。
+## 更新（2026-12-24）
+
+扩库批次（新物种六组学策展）经验已补入：PITFALLS #46–51（INSDC 假零与
+基因组文必查、GSA RunInfo 公开枚举、双投去重、属级补收判据、
+isolate 可逆留痕、0 行口径标注），STANDARD §7 为对应规范增补。
